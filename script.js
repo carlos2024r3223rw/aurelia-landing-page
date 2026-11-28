@@ -709,6 +709,12 @@
   }
 
   // ---------- PRINT / PDF RECEIPT ----------
+  function escapeReceiptHtml(value) {
+    return String(value).replace(/[&<>"\']/g, function (char) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+    });
+  }
+
   var printReceiptBtn = document.getElementById('printReceiptBtn');
   if (printReceiptBtn) {
     printReceiptBtn.addEventListener('click', function () {
@@ -728,7 +734,7 @@
         '<html>' +
         '<head>' +
         '<meta charset="utf-8">' +
-        '<title>' + (isEn ? 'Official Payment Receipt - ' : 'Comprobante Oficial de Pago - ') + data.orderId + '</title>' +
+        '<title>' + (isEn ? 'Official Payment Receipt - ' : 'Comprobante Oficial de Pago - ') + escapeReceiptHtml(data.orderId) + '</title>' +
         '<link rel="preconnect" href="https://fonts.googleapis.com">' +
         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">' +
         '<style>' +
@@ -761,8 +767,8 @@
         '<div style="text-align:right;"><span class="badge-paid">✓ ' + (isEn ? 'PAYMENT APPROVED' : 'PAGO APROBADO') + '</span><div style="font-size:12px;color:#8C7B70;margin-top:6px;">' + (isEn ? 'DEMO SIMULATION' : 'SIMULACIÓN DEMO') + '</div></div>' +
         '</div>' +
         '<div class="meta-grid">' +
-        '<div class="meta-card"><strong>' + (isEn ? 'Order & Transaction' : 'Pedido y Transacción') + '</strong><div><b>' + data.orderId + '</b></div><div>' + data.date + '</div><div>ID: ' + txnId + '</div><div>Auth: ' + authCode + ' (3DS)</div></div>' +
-        '<div class="meta-card"><strong>' + (isEn ? 'Customer & Shipping' : 'Cliente y Envío') + '</strong><div><b>' + data.name + '</b></div><div>' + data.email + '</div><div>' + data.address + '</div><div>' + (isEn ? 'Tracking: ' : 'Guía: ') + trackingCode + '</div></div>' +
+        '<div class="meta-card"><strong>' + (isEn ? 'Order & Transaction' : 'Pedido y Transacción') + '</strong><div><b>' + escapeReceiptHtml(data.orderId) + '</b></div><div>' + escapeReceiptHtml(data.date) + '</div><div>ID: ' + txnId + '</div><div>Auth: ' + authCode + ' (3DS)</div></div>' +
+        '<div class="meta-card"><strong>' + (isEn ? 'Customer & Shipping' : 'Cliente y Envío') + '</strong><div><b>' + escapeReceiptHtml(data.name) + '</b></div><div>' + escapeReceiptHtml(data.email) + '</div><div>' + escapeReceiptHtml(data.address) + '</div><div>' + (isEn ? 'Tracking: ' : 'Guía: ') + trackingCode + '</div></div>' +
         '</div>' +
         '<table class="table">' +
         '<thead><tr><th>' + (isEn ? 'Description' : 'Descripción') + '</th><th>' + (isEn ? 'Qty' : 'Cant') + '</th><th class="num">' + (isEn ? 'Amount' : 'Importe') + '</th></tr></thead>' +
@@ -770,7 +776,7 @@
         '<tr><td><b>Sérum Aurelia 24K (30ml)</b><br><small style="color:#8C7B70">' + (isEn ? 'Pure 24K Gold & Hyaluronic Acid' : 'Micropartículas de Oro 24K + Ácido Hialurónico') + '</small></td><td>1</td><td class="num">$86.00 USD</td></tr>' +
         '<tr style="color:#2E7D32;"><td>' + (isEn ? 'Promo Discount (AURELIA20)' : 'Descuento Promocional (AURELIA20)') + '</td><td>-</td><td class="num">-$17.20 USD</td></tr>' +
         '<tr style="color:#2E7D32;"><td>' + (isEn ? 'Insured Express Shipping' : 'Envío Express Asegurado') + '</td><td>-</td><td class="num">' + (isEn ? 'FREE' : 'GRATIS') + '</td></tr>' +
-        '<tr class="total-row"><td colspan="2">' + (isEn ? 'TOTAL CHARGED (' : 'TOTAL ABONADO (') + data.method + ')</td><td class="num">' + data.total + '</td></tr>' +
+        '<tr class="total-row"><td colspan="2">' + (isEn ? 'TOTAL CHARGED (' : 'TOTAL ABONADO (') + escapeReceiptHtml(data.method) + ')</td><td class="num">' + escapeReceiptHtml(data.total) + '</td></tr>' +
         '</tbody>' +
         '</table>' +
         '<div class="footer">' +

@@ -692,7 +692,7 @@
                   <div class="form-group form-group--full">
                     <label for="cardNumber" data-i18n="chk-lbl-cardnum">Número de tarjeta</label>
                     <div class="input-with-icon">
-                      <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" required>
+                      <input type="text" id="cardNumber" value="4242 4242 4242 4242" readonly autocomplete="off" required>
                       <span class="input-card-icon" id="inputCardIcon"></span>
                     </div>
                   </div>
@@ -701,13 +701,14 @@
                 <div class="form-row form-row--2col">
                   <div class="form-group">
                     <label for="cardExp" data-i18n="chk-lbl-cardexp">Vencimiento (MM/AA)</label>
-                    <input type="text" id="cardExp" placeholder="12/28" maxlength="5" required>
+                    <input type="text" id="cardExp" value="12/28" readonly autocomplete="off" required>
                   </div>
                   <div class="form-group">
                     <label for="cardCvv" data-i18n="chk-lbl-cardcvv">Código CVC/CVV</label>
-                    <input type="password" id="cardCvv" placeholder="123" maxlength="4" required>
+                    <input type="password" id="cardCvv" value="842" readonly autocomplete="off" required>
                   </div>
                 </div>
+                <p class="checkout-footer-note" data-i18n="chk-demo-card-note">Tarjeta de muestra fija. No introduzcas datos de una tarjeta real: no se procesan pagos.</p>
               </div>
 
               <!-- Pestaña PayPal -->
